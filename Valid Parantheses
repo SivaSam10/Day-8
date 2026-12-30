@@ -1,0 +1,13 @@
+class Solution(object):
+    def isValid(self, s):
+        if not s:
+            return None
+        e=[]
+        f={")":"(","}":"{","]":"["}
+        for i in s:
+            if i in f:
+                if not e or e.pop()!=f[i]:
+                    return False
+            else:
+                e.append(i)
+        return not e
